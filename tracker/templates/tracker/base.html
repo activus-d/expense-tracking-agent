@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Agent</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18312a;
+      --muted: #495e56;
+      --accent: #14614a;
+      --border: #d8e3dd;
+      --surface: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f4f7f5;
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      max-width: 40rem;
+      margin: clamp(2rem, 7vw, 4.5rem) auto;
+      padding-inline: 1rem;
+    }
+
+    header { margin-bottom: 1.5rem; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 6vw, 2.75rem); line-height: 1.15; }
+    h2 { font-size: 1.125rem; }
+    header p { margin-top: .5rem; color: var(--muted); }
+
+    .box {
+      margin-top: 1rem;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      border: 1px solid var(--border);
+      border-radius: .875rem;
+      background: var(--surface);
+      overflow-wrap: anywhere;
+    }
+
+    label { display: block; margin-bottom: .5rem; font-weight: 600; }
+    .message-controls, .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .actions { align-items: center; }
+
+    input[type=text], button { min-height: 2.75rem; border-radius: .5rem; font: inherit; }
+    input[type=text] {
+      flex: 1 1 15rem;
+      min-width: 0;
+      padding: .625rem .75rem;
+      border: 1px solid #81978c;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    button {
+      padding: .625rem 1rem;
+      border: 1px solid transparent;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { background: #0e4938; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .error { border-color: #e3b2b2; background: #fff3f3; color: #8a2020; }
+    .success { border-color: #a9d4ba; background: #eaf7ef; color: #205b3d; }
+    .box p + p { margin-top: .5rem; }
+    dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 1rem; }
+    dt { color: var(--muted); font-weight: 600; }
+    dd { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Expense Agent</h1>
+      <p>Try "I spent $12 on lunch" or "How much have I spent on food?"</p>
+      <p id="message-help">The agent doesn't remember earlier messages, so put everything in one message.</p>
+    </header>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{% extends "tracker/base.html" %}
+
+{% block content %}
+  <form method="post" action="{% url 'tracker:index' %}" class="box">
+    {% csrf_token %}
+    <label for="{{ form.message.id_for_label }}">Your message</label>
+    <div class="message-controls">
+      {{ form.message }}
+      <button type="submit">Send</button>
+    </div>
+  </form>
+
+  {% for note in messages %}
+    <div class="box success" role="status">{{ note }}</div>
+  {% endfor %}
+  {% if form.message.errors %}
+    <div class="box error" role="alert">{{ form.message.errors.0 }}</div>
+  {% endif %}
+  {% if error %}
+    <div class="box error" role="alert">{{ error }}</div>
+  {% endif %}
+
+  {% if reply %}
+    <div class="box">
+      <p><strong>You:</strong> {{ message }}</p>
+      <p><strong>Agent:</strong> {{ reply }}</p>
+    </div>
+  {% endif %}
+
+  {% if proposal %}
+    <form method="post" action="{% url 'tracker:save' %}" class="box" aria-labelledby="review-heading">
+      {% csrf_token %}
+      <h2 id="review-heading">Review this expense</h2>
+      <dl>
+        <dt>Amount</dt><dd>${{ proposal.amount }}</dd>
+        <dt>Category</dt><dd>{{ proposal.category }}</dd>
+        <dt>Description</dt><dd>{{ proposal.description|default:"(none)" }}</dd>
+      </dl>
+      <input type="hidden" name="amount" value="{{ proposal.amount }}">
+      <input type="hidden" name="category" value="{{ proposal.category }}">
+      <input type="hidden" name="description" value="{{ proposal.description }}">
+      <input type="hidden" name="proposal_id" value="{{ proposal.proposal_id }}">
+      <div class="actions">
+        <button type="submit">Save</button>
+        <a href="{% url 'tracker:index' %}">Cancel</a>
+      </div>
+    </form>
+  {% endif %}
+{% endblock %}
